@@ -1,0 +1,32 @@
+---
+import { NAV } from '../lib/nav';
+import { url } from '../lib/url';
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <nav class="container nav" aria-label="主選單">
+    <a class="brand" href={url('/')}>星空山城</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+    <label for="nav-toggle" class="nav-burger" tabindex="0" role="button"
+      aria-label="開關選單" onkeydown="if(event.key==='Enter'||event.key===' '){this.click();event.preventDefault()}">☰</label>
+    <ul class="nav-list">
+      {NAV.map((item) => (
+        <li><a href={url(item.href)} aria-current={current === url(item.href) ? 'page' : undefined}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 10; background: #0a0f24ee; backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; gap: 1rem; padding-block: 0.75rem; flex-wrap: wrap; }
+  .brand { font-size: 1.25rem; font-weight: 800; color: var(--ink-on-dark); }
+  .nav-list { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; margin-left: auto; flex-wrap: wrap; }
+  .nav-list a { color: var(--ink-on-dark); }
+  .nav-list a[aria-current='page'] { color: var(--gold); font-weight: 700; }
+  .nav-toggle, .nav-burger { display: none; }
+  @media (max-width: 52rem) {
+    .nav-burger { display: block; margin-left: auto; cursor: pointer; font-size: 1.5rem; }
+    .nav-list { display: none; width: 100%; flex-direction: column; gap: 0.25rem; padding-block: 0.5rem; }
+    .nav-toggle:checked ~ .nav-list { display: flex; }
+  }
+</style>

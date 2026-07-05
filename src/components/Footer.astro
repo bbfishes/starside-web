@@ -1,0 +1,29 @@
+---
+import { CONTACT, FRIEND_LINKS } from '../lib/nav';
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <section>
+      <h2>聯絡我們</h2>
+      <p>{CONTACT.org}<br />{CONTACT.address}</p>
+      <p>電話 {CONTACT.tel}<br />手機 {CONTACT.mobile}<br />時間 {CONTACT.hours}</p>
+      <p class="social">
+        {CONTACT.facebook && <a href={CONTACT.facebook}>Facebook</a>}
+        {CONTACT.instagram && <a href={CONTACT.instagram}>Instagram</a>}
+      </p>
+    </section>
+    <section>
+      <h2>更多星空夥伴</h2>
+      <ul>{FRIEND_LINKS.map((l) => <li><a href={l.href} rel="external">{l.label}</a></li>)}</ul>
+    </section>
+  </div>
+  <p class="container legal">© {new Date().getFullYear()} {CONTACT.org}</p>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--line); margin-top: 4rem; padding-block: 2rem; background: var(--bg-night); }
+  .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .site-footer h2 { font-size: 1.1rem; }
+  .site-footer ul { list-style: none; padding: 0; }
+  .social { display: flex; gap: 1rem; }
+  .legal { color: var(--ink-muted); font-size: 0.85rem; margin-top: 2rem; }
+</style>
