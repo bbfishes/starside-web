@@ -21,7 +21,7 @@ export const CONTACT = {
 export const FRIEND_LINKS = [
   { label: '台灣星空守護聯盟', href: 'https://www.facebook.com/groups/306940559420086' },
   { label: '全國大學天文社聯盟', href: 'https://www.facebook.com/AstronomyClubUnion/' },
-  { label: '技安的星空(劉志安)', href: 'https://www.facebook.com/giantstar.tw' },
+  { label: '技安的星空 (劉志安)', href: 'https://www.facebook.com/giantstar.tw' },
   { label: '王老師科學教育工作室-滬尾天文台', href: 'http://www.isky.tw/' },
   { label: '清境合歡日与夜', href: 'https://www.facebook.com/CSDA.SKY' },
 ] as { label: string; href: string }[];
