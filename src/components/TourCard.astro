@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { url } from '../lib/url';
+import type { CollectionEntry } from 'astro:content';
+interface Props { tour: CollectionEntry<'tours'> }
+const { tour } = Astro.props;
+---
+<a class="tour-card" href={url(`/tours/${tour.id}/`)}>
+  <Image src={tour.data.cover} alt={tour.data.title} width={480} height={320} />
+  <div class="body">
+    <h3>{tour.data.title}</h3>
+    <p>{tour.data.summary}</p>
+    {tour.data.price && <p class="price">{tour.data.price}</p>}
+  </div>
+</a>
+<style>
+  .tour-card { display: block; background: var(--bg-night); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: var(--ink-on-dark); }
+  .tour-card:hover { text-decoration: none; border-color: var(--gold); }
+  .tour-card img { aspect-ratio: 3/2; object-fit: cover; width: 100%; }
+  .body { padding: 1rem; }
+  .body h3 { margin: 0 0 0.5rem; }
+  .body p { margin: 0; color: var(--ink-muted); font-size: 0.95rem; }
+  .body p.price { color: var(--gold); font-weight: 700; margin-top: 0.5rem; }
+</style>

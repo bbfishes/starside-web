@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const tours = await getCollection('tours');
+  return tours.map((tour) => ({ params: { slug: tour.id }, props: { tour } }));
+}
+const { tour } = Astro.props;
+const { Content } = await render(tour);
+---
+<BaseLayout title={tour.data.title} description={tour.data.summary}>
+  <article>
+    <h1>{tour.data.title}</h1>
+    <Image src={tour.data.cover} alt={tour.data.title} width={1200} height={675} class="hero" />
+    <dl class="facts">
+      {tour.data.price && <><dt>費用</dt><dd>{tour.data.price}</dd></>}
+      {tour.data.duration && <><dt>時間</dt><dd>{tour.data.duration}</dd></>}
+    </dl>
+    <div class="card prose"><Content /></div>
+    <p><a class="btn" href={url('/booking/')}>預約資訊</a></p>
+  </article>
+</BaseLayout>
+<style>
+  .hero { border-radius: var(--radius); margin-block: 1rem; }
+  .facts { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .facts dt { color: var(--ink-muted); font-size: 0.85rem; }
+  .facts dd { margin: 0; color: var(--gold); font-weight: 700; }
+  .prose { margin-block: 1.5rem; }
+</style>

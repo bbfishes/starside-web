@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TourCard from '../../components/TourCard.astro';
+import { getCollection } from 'astro:content';
+const tours = (await getCollection('tours')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { key: 'stargazing', label: '觀星行程' },
+  { key: 'nature', label: '山林與溫泉' },
+  { key: 'culture', label: '部落文化體驗' },
+] as const;
+---
+<BaseLayout title="觀星行程" description="鳶峰觀星、合歡山日出、部落文化體驗——星空山城全部遊程一覽。">
+  <h1>觀星行程與在地體驗</h1>
+  {groups.map((g) => (
+    <section>
+      <h2>{g.label}</h2>
+      <div class="grid">
+        {tours.filter((t) => t.data.category === g.key).map((t) => <TourCard tour={t} />)}
+      </div>
+    </section>
+  ))}
+</BaseLayout>
