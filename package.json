@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "node scripts/check-content.mjs",
+    "linkcheck": "npm run build && npx linkinator ./dist --recurse --silent --url-rewrite-search \"/starside-web/\" --url-rewrite-replace \"/\" --skip \"https://bbfishes.github.io\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

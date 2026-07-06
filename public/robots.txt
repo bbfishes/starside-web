@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bbfishes.github.io/starside-web/sitemap-index.xml
