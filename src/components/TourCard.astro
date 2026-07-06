@@ -6,7 +6,7 @@ interface Props { tour: CollectionEntry<'tours'> }
 const { tour } = Astro.props;
 ---
 <a class="tour-card" href={url(`/tours/${tour.id}/`)}>
-  <Image src={tour.data.cover} alt={tour.data.title} width={480} height={320} />
+  <Image src={tour.data.cover} alt={tour.data.title} width={480} height={320} widths={[320, 480, 640]} sizes="(max-width: 52rem) 90vw, 22rem" />
   <div class="body">
     <h3>{tour.data.title}</h3>
     <p>{tour.data.summary}</p>
