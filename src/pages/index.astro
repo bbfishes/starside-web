@@ -1,6 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TourCard from '../components/TourCard.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { url } from '../lib/url';
+import hero from '../assets/images/pages/hero.jpg';
+const tours = (await getCollection('tours')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 ---
-<BaseLayout title="首頁" description="清境合歡山國際暗空公園觀星旅遊">
-  <h1>星空山城</h1>
+<BaseLayout title="首頁" description="到台灣第一座國際認證暗空公園，體驗星海壯闊——清境、合歡山觀星旅遊與部落文化體驗。">
+  <section class="hero">
+    <Image src={hero} alt="合歡山暗空公園星空" width={1600} height={900} widths={[640, 1024, 1600]} sizes="100vw" loading="eager" />
+    <div class="hero-text">
+      <h1>到台灣第一座國際認證暗空公園<br />體驗星海壯闊</h1>
+      <a class="btn" href={url('/tours/')}>探索遊程</a>
+    </div>
+  </section>
+  <section>
+    <h2>關於暗空公園</h2>
+    <p>歷經八年的努力， 2019年8月2日正值銀河當空璀璨之際，「合歡暗空公園」成為全台第一座獲得國際暗空協會(IDA)認證的星空資源保育公園。範圍從台14甲線鳶峰至小風口沿線500公尺，面積1,345公頃。區域內夜間光照須適當規範，並在清境周邊推動星空友善商家聯盟。希冀這片珍貴的星空資源得到妥善保護，讓大家都有仰望無光害星空與銀河的權利。</p>
+    <p>星空山城串連「清境」、「霧社/春陽」、 「廬山」 的人文歷史、山林生態與在地農產，實現『天文復興』、『多族群文化』、『原民共榮』的願景。無論走訪秘境得到心靈療癒，抑或在文化體驗中深刻體悟，都能以多種面向感受山城中的美好風貌與人文生活內涵。希望每位到訪的旅人，都可以找到自己的『心憩之所』。</p>
+    <p><a href={url('/about/')}>認識星空山城 →</a></p>
+  </section>
+  <section>
+    <h2>精選遊程</h2>
+    <div class="grid">{tours.map((t) => <TourCard tour={t} />)}</div>
+    <p><a href={url('/tours/')}>看所有觀星行程 →</a></p>
+  </section>
+  <section>
+    <h2>最新天文專文</h2>
+    <ul>{posts.map((p) => <li><a href={url(`/blog/${p.id}/`)}>{p.data.title}</a></li>)}</ul>
+    <p><a href={url('/blog/')}>更多天文專文 →</a></p>
+  </section>
 </BaseLayout>
+<style>
+  .hero { position: relative; margin-top: 1rem; border-radius: var(--radius); overflow: hidden; }
+  .hero img { width: 100%; aspect-ratio: 16/8; object-fit: cover; }
+  .hero-text { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: #0a0f2488; padding: 1rem; }
+  .hero-text h1 { text-shadow: 0 2px 12px #000a; }
+  section { margin-block: 3rem; }
+</style>

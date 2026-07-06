@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+---
+<BaseLayout title="找不到頁面" description="頁面不存在">
+  <h1>迷路了嗎？</h1>
+  <p>這裡沒有這顆星。<a href={url('/')}>回到首頁</a></p>
+</BaseLayout>

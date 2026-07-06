@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import festival from '../assets/images/pages/local/festival.jpg';
+import mountains from '../assets/images/pages/local/mountains.jpg';
+import food from '../assets/images/pages/local/food.jpg';
+---
+<BaseLayout title="更多在地" description="清境火把節、高山跨年、天文觀星活動，以及群山絕景與擺夷餐、高山茶、高山農果等在地食趣。">
+  <h1>更多在地資訊</h1>
+  <div class="card prose">
+    <ul>
+      <li>觀日出雲海、花季</li>
+      <li>征服台灣屋脊，百岳稜線、健行步道</li>
+      <li>博望新村彩色屋</li>
+      <li>青青草原追綿羊</li>
+      <li>高空環形步道</li>
+      <li>南商圈農菓特產</li>
+      <li>觀夕陽晚霞</li>
+      <li>暗空公園觀星導覽</li>
+      <li>小瑞士花園水舞散步</li>
+    </ul>
+  </div>
+
+  <section class="card prose">
+    <h2>重要慶典</h2>
+    <Image src={festival} alt="清境火把節" width={1200} height={663} widths={[480, 768, 1200]} sizes="(max-width: 72rem) 100vw, 72rem" class="sec-img" />
+    <h3>清境火把節（約 10 – 11 月）</h3>
+    <p>火把節源於大陸西南少數民族，以彝族為主，視其為新年，隨著異域孤軍與雲南少數民族流傳到台灣，以「薪火相傳」為主要意涵。由居民高舉火把、照天祈年、除穢求吉，象徵部落團結齊心，更期盼結合仁愛鄉原住民與合歡山新移民文化，同時延續滇緬游擊隊堅苦卓絕的奮鬥精神，共創美好的家園。</p>
+    <h3>清境高山跨年（每年12月31日）</h3>
+    <p>全台灣最高海拔的跨年跨年饗宴。在倒數聲中迎來新年第一波煙火，並結合雲南少數民族及清境各原住民族的傳統舞蹈，傣族、賽德克族等，同時也見證合歡山的第一道新年曙光。清境跨年已納入台灣觀光年曆。</p>
+    <h3>天文觀星活動（多為夏季、秋季）</h3>
+    <p>星空山城致力於推動小鎮減光運動，並推廣台灣天文教育復興。每年夏季、秋季是政府有關單位及天文界舉辦天文導覽、旅遊及觀星活動的頻繁期，如星空祭、星趴 Star Party同好會，街頭天文等。</p>
+  </section>
+
+  <section class="card prose">
+    <h2>群山絕景</h2>
+    <Image src={mountains} alt="清境群山夕陽晚霞" width={1200} height={800} widths={[480, 768, 1200]} sizes="(max-width: 72rem) 100vw, 72rem" class="sec-img" />
+    <h3>日夕四景</h3>
+    <p>日出、雲海、夕陽、晚霞，山嵐流瀑、雲海奔騰，以及難能一見月出奇萊美景。</p>
+    <h3>四大花季</h3>
+    <p>霧社終年氣候涼爽，日治時期已有「櫻都」的美譽，深冬初春之際櫻花兀自綻放美麗的身影。此外，高山杜鵑與虎杖花海亦為合歡聞名花賞</p>
+    <ul>
+      <li>櫻花季：2-3月</li>
+      <li>杜鵑花季：4-6月</li>
+      <li>虎杖花季：8-10月</li>
+      <li>紅楓、芒草季：11-12月</li>
+    </ul>
+  </section>
+
+  <section class="card prose">
+    <h2>在地食趣</h2>
+    <Image src={food} alt="雲南擺夷料理過搖米線" width={1200} height={863} widths={[480, 768, 1200]} sizes="(max-width: 72rem) 100vw, 72rem" class="sec-img" />
+    <h3>擺夷餐</h3>
+    <p>傳承滇緬移民，台灣最道地雲南擺夷料理。包括過搖米線、雲南薄片 等。</p>
+    <h3>高山茶</h3>
+    <p>最高海拔 2,800 公尺，囊括仁愛鄉五大茶區「廬山奇萊」、 「清境大同」、 「華岡翠巒」、 「翠峰合歡」、 「碧綠大禹嶺」。</p>
+    <h3>高山農果</h3>
+    <p>在地小農高山栽植蔬果，高麗菜、龍鬚菜、甜柿，以及別富盛名「仁愛三酸」- 青梅、檸檬、楊梅，交織山中美味 。</p>
+  </section>
+</BaseLayout>
+<style>
+  .prose { margin-block: 1.5rem; }
+  .prose h3 { color: var(--ink-on-card); margin-top: 1.25rem; }
+  .sec-img { border-radius: var(--radius); margin-block: 1rem; }
+</style>

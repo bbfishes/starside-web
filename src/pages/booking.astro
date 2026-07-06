@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+import { CONTACT } from '../lib/nav';
+---
+<BaseLayout title="預約資訊" description="星空巴士觀星遊程費用 NTD 750，採事前預約、四人以上成行，含清境民宿接送。電話或 Facebook 預約導覽。">
+  <h1>特色遊程預約</h1>
+
+  <div class="card prose">
+    <h2>行程費用</h2>
+    <p>NTD 750</p>
+    <p>採事前預約</p>
+    <p>人數不限，四人以上成行</p>
+    <p>清境民宿接送</p>
+
+    <h2>行程資訊</h2>
+    <p>（夏季時間往後延一小時）</p>
+    <p>19:00-20:00 接駁至鳶峰觀測點，車上有語音導覽進行初步解說</p>
+    <p>20:00-21:00 由觀星老師解說星象及認識星座</p>
+    <p>返程至民宿</p>
+
+    <h2>Star Gazing Journey</h2>
+    <p>合歡山暗空公園全亞洲第二座星際探索遊</p>
+    <p>觀賞璀璨無光害的星空</p>
+  </div>
+
+  <section class="contact">
+    <h2>預約導覽</h2>
+    <p>{CONTACT.org}｜{CONTACT.address}</p>
+    <p>時間 Time｜{CONTACT.hours}</p>
+    <div class="actions">
+      <a class="btn" href={`tel:${CONTACT.tel}`}>電話 {CONTACT.tel}</a>
+      <a class="btn" href={`tel:${CONTACT.mobile.replace(/-/g, '')}`}>手機 {CONTACT.mobile}</a>
+      <a class="btn" href={CONTACT.facebook} target="_blank" rel="noopener">Facebook 預約</a>
+    </div>
+  </section>
+
+  <p><a href={url('/tours/')}>看所有觀星行程 →</a></p>
+</BaseLayout>
+<style>
+  .prose { margin-block: 1.5rem; }
+  .contact { margin-block: 2rem; }
+  .actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+</style>

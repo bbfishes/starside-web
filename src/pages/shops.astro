@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import shops from '../data/shops.json';
+import sticker from '../assets/images/pages/shops/gift-sticker.jpg';
+import globe from '../assets/images/pages/shops/celestial-globe.png';
+import pie from '../assets/images/pages/shops/pie.jpg';
+---
+<BaseLayout title="星空友善商家" description="清境周邊星空友善商家聯盟，設有立體天球儀供旅客使用，消費可享文創商品九折優惠。">
+  <h1>星空友善商家</h1>
+
+  <div class="card prose">
+    <h2>星空友善商家識別貼紙</h2>
+    <Image src={sticker} alt="星空友善商家識別貼紙" width={600} height={800} widths={[320, 480, 600]} sizes="(max-width: 40rem) 90vw, 20rem" class="sec-img" />
+    <p>設有立體天球儀提供旅客使用，可以透過簡單步驟，帶領民眾動手調整天球儀的日期、時間與緯度，方法直觀易懂。</p>
+    <Image src={globe} alt="立體天球儀" width={500} height={583} widths={[320, 480, 500]} sizes="(max-width: 40rem) 90vw, 20rem" class="sec-img" />
+
+    <h2>文創商品</h2>
+    <p>於星空友善商家進行消費之旅客，皆可獲得文創商品九折優惠，詳情請假商家櫃檯查詢。</p>
+    <ul>
+      <li>仰望星空派</li>
+      <li>星空小提燈</li>
+      <li>星空啤酒組</li>
+    </ul>
+    <Image src={pie} alt="仰望星空派" width={904} height={678} widths={[480, 768, 904]} sizes="(max-width: 40rem) 90vw, 30rem" class="sec-img" />
+  </div>
+
+  <h2>友善商家名錄</h2>
+  <div class="grid">
+    {shops.map((s) => (
+      <div class="shop-card">
+        <h3>{s.name}</h3>
+      </div>
+    ))}
+  </div>
+</BaseLayout>
+<style>
+  .prose { margin-block: 1.5rem; }
+  .sec-img { border-radius: var(--radius); margin-block: 1rem; }
+  .shop-card { background: var(--bg-night); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; }
+  .shop-card h3 { margin: 0; font-size: 1.05rem; color: var(--ink-on-dark); }
+</style>
