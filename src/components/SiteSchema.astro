@@ -1,0 +1,42 @@
+---
+// 站台層級結構化資料：WebSite + TouristAttraction（含 NAP），每頁輸出於 <head>
+import { CONTACT } from '../lib/nav';
+import { url } from '../lib/url';
+
+const siteUrl = new URL(url('/'), Astro.site).toString();
+const logoUrl = new URL(url('/apple-touch-icon.png'), Astro.site).toString();
+const ogUrl = new URL(url('/og-default.jpg'), Astro.site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      name: '星空山城 The Star Village',
+      url: siteUrl,
+      inLanguage: 'zh-Hant-TW',
+      description: '清境・合歡山國際暗空公園觀星旅遊與部落文化體驗',
+    },
+    {
+      '@type': ['TouristAttraction', 'LocalBusiness'],
+      '@id': `${siteUrl}#organization`,
+      name: '星空山城 The Star Village（清境永續發展協會）',
+      url: siteUrl,
+      image: ogUrl,
+      logo: logoUrl,
+      description: '合歡山國際暗空公園是全台第一座獲國際暗空協會（IDA）認證的星空保育公園，串連清境、霧社、廬山的觀星、山林生態與部落文化體驗。',
+      telephone: CONTACT.tel,
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'TW',
+        addressRegion: '南投縣',
+        addressLocality: '仁愛鄉',
+      },
+      openingHours: 'Mo-Su 10:00-17:00',
+      sameAs: [CONTACT.facebook, CONTACT.instagram].filter(Boolean),
+    },
+  ],
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

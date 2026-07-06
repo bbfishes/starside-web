@@ -8,7 +8,7 @@ import hero from '../assets/images/pages/hero.jpg';
 const tours = (await getCollection('tours')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 ---
-<BaseLayout title="首頁" description="到台灣第一座國際認證暗空公園，體驗星海壯闊——清境、合歡山觀星旅遊與部落文化體驗。">
+<BaseLayout title="清境・合歡山觀星旅遊｜國際暗空公園星空導覽" description="到台灣第一座國際認證暗空公園，體驗星海壯闊——清境、合歡山觀星旅遊與部落文化體驗。">
   <section class="hero">
     <Image src={hero} alt="合歡山暗空公園星空" width={1600} height={900} widths={[640, 1024, 1600]} sizes="100vw" loading="eager" />
     <div class="hero-text">

@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 import { url } from '../../lib/url';
 const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<BaseLayout title="天文專文" description="觀星知識、星空攝影技巧與在地星空故事。">
+<BaseLayout title="觀星知識與天文專文" description="觀星知識、星空攝影技巧與在地星空故事。">
   <h1>天文專文</h1>
   <div class="grid">
     {posts.map((p) => (

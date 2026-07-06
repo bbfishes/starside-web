@@ -24,9 +24,10 @@ const current = Astro.url.pathname;
   /* mobile-only burger, shown below 52rem */
   .nav-burger { display: none; background: none; border: 0; color: var(--ink-on-dark); cursor: pointer; font-size: 1.5rem; }
   @media (max-width: 52rem) {
-    .nav-burger { display: block; margin-left: auto; }
-    .nav-list { display: none; width: 100%; flex-direction: column; gap: 0.25rem; padding-block: 0.5rem; }
+    .nav-burger { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-left: auto; }
+    .nav-list { display: none; width: 100%; flex-direction: column; gap: 0; padding-block: 0.25rem; }
     .nav-list.open { display: flex; }
+    .nav-list a { display: block; padding: 0.7rem 0.25rem; }
   }
 </style>
 <script>

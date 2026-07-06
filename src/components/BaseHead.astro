@@ -1,17 +1,29 @@
 ---
 import { url } from '../lib/url';
 interface Props { title: string; description: string; ogImage?: string }
-const { title, description, ogImage } = Astro.props;
+const { title, description, ogImage = '/og-default.jpg' } = Astro.props;
+const fullTitle = `${title} | 星空山城 The Star Village`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL(url(ogImage), Astro.site);
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{title} | 星空山城 The Star Village</title>
+<title>{fullTitle}</title>
 <meta name="description" content={description} />
+<meta name="theme-color" content="#0a0f24" />
 <link rel="canonical" href={canonical} />
 <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+<meta property="og:site_name" content="星空山城 The Star Village" />
+<meta property="og:locale" content="zh_TW" />
 <meta property="og:type" content="website" />
-{ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site)} />}
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImageUrl} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
 <link rel="sitemap" href={url('/sitemap-index.xml')} />
