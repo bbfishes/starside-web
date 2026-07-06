@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { url } from '../../lib/url';
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="天文專文" description="觀星知識、星空攝影技巧與在地星空故事。">
+  <h1>天文專文</h1>
+  <div class="grid">
+    {posts.map((p) => (
+      <a class="post-card" href={url(`/blog/${p.id}/`)}>
+        {p.data.cover && <Image src={p.data.cover} alt="" width={480} height={270} widths={[320, 480, 640]} sizes="(max-width: 52rem) 90vw, 22rem" />}
+        <div class="body">
+          <h3>{p.data.title}</h3>
+          <p>{p.data.date.toLocaleDateString('zh-TW')}{p.data.author && `｜${p.data.author}`}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>
+<style>
+  .post-card { display: block; background: var(--bg-night); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: var(--ink-on-dark); }
+  .post-card:hover { border-color: var(--gold); text-decoration: none; }
+  .post-card img { aspect-ratio: 16/9; object-fit: cover; width: 100%; }
+  .body { padding: 1rem; }
+  .body p { color: var(--ink-muted); font-size: 0.85rem; margin: 0.5rem 0 0; }
+</style>

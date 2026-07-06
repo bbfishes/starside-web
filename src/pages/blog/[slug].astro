@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  datePublished: post.data.date.toISOString(),
+  author: post.data.author ? { '@type': 'Person', name: post.data.author } : undefined,
+});
+---
+<BaseLayout title={post.data.title} description={post.data.summary ?? post.data.title}>
+  <script type="application/ld+json" set:html={ld} />
+  <article class="card prose">
+    <h1>{post.data.title}</h1>
+    <p class="meta">{post.data.date.toLocaleDateString('zh-TW')}{post.data.author && `｜${post.data.author}`}</p>
+    <Content />
+  </article>
+</BaseLayout>
+<style>
+  .prose { margin-top: 1.5rem; max-width: 46rem; margin-inline: auto; }
+  .prose :global(img) { border-radius: 8px; }
+  .meta { color: #6b7280; font-size: 0.9rem; }
+</style>
