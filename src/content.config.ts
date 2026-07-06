@@ -6,6 +6,7 @@ const tours = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      seoTitle: z.string().optional(), // 選用：供 <title> 使用的含關鍵字版本；不影響 H1
       order: z.number(), // 列表排序
       category: z.enum(['stargazing', 'nature', 'culture']),
       price: z.string().optional(), // 例 "NTD 750 / 人"

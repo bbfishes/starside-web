@@ -1,5 +1,6 @@
 ---
 title: 觀星行程
+seoTitle: 合歡山鳶峰觀星（星空巴士導覽）
 order: 1
 category: stargazing
 price: 每人 NTD 750（另有 NTD 850 方案，詳見下方行程資訊）

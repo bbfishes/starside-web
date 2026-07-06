@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 const { tour } = Astro.props;
 const { Content } = await render(tour);
 ---
-<BaseLayout title={tour.data.title} description={tour.data.summary}>
+<BaseLayout title={tour.data.seoTitle ?? tour.data.title} description={tour.data.summary}>
   <article>
     <h1>{tour.data.title}</h1>
     <Image src={tour.data.cover} alt={tour.data.title} width={1200} height={675} widths={[480, 768, 1200]} sizes="(max-width: 72rem) 100vw, 72rem" class="hero" />
